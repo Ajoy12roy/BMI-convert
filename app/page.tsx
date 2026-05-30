@@ -1,6 +1,7 @@
 import BMICalculator from './components/BMICalculator';
 import UnitConverter from './components/UnitConverter';
 import Title from './components/Title';
+import MusicPlayer from './components/MusicPlayer';
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
           <BMICalculator />
         </div>
       </div>
+      <MusicPlayer />
     </main>
   );
 }
