@@ -1,0 +1,144 @@
+/* ============================================================
+   Premium Typewriter Title — RGB linear gradient
+   ============================================================ */
+
+.wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto 2.5rem;
+  padding: 0 1rem;
+  text-align: center;
+  animation: heroIn 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Small pill above the title */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  margin-bottom: 1.4rem;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.badgeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00ff7f;
+  box-shadow: 0 0 10px #00ff7f;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* The actual title */
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+/* Both lines share the rainbow gradient text */
+.line1,
+.line2 {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #ff0080 0%,
+    #ff8c00 16%,
+    #ffd700 33%,
+    #00ff7f 50%,
+    #00bfff 66%,
+    #8a2be2 83%,
+    #ff0080 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: rgbFlow 9s linear infinite;
+  filter: drop-shadow(0 4px 30px rgba(255, 0, 128, 0.25));
+  white-space: pre;
+  min-height: 1.1em; /* keeps height steady while empty */
+}
+
+.line1 { font-size: clamp(2.6rem, 6vw, 4rem); }
+.line2 { font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 600; opacity: 0.92; }
+
+@keyframes rgbFlow {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 250% 50%; }
+}
+
+/* Typewriter cursor — slim glowing bar */
+.cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.95em;
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  background: linear-gradient(180deg, #ff0080, #00bfff, #8a2be2);
+  border-radius: 2px;
+  box-shadow:
+    0 0 8px rgba(255, 0, 128, 0.7),
+    0 0 14px rgba(0, 191, 255, 0.4);
+  animation: blink 0.85s steps(1) infinite;
+  transform: translateY(0.05em);
+}
+
+@keyframes blink {
+  0%, 49%   { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Decorative divider — three RGB dots */
+.divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+
+.divider span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  opacity: 0.85;
+}
+.divider span:nth-child(1) { background: #ff0080; box-shadow: 0 0 12px #ff0080; }
+.divider span:nth-child(2) { background: #00ff7f; box-shadow: 0 0 12px #00ff7f; }
+.divider span:nth-child(3) { background: #00bfff; box-shadow: 0 0 12px #00bfff; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .wrap { margin-bottom: 1.75rem; }
+  .badge { font-size: 0.65rem; padding: 0.35rem 0.8rem; margin-bottom: 1rem; }
+  .cursor { width: 2px; }
+}
